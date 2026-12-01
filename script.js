@@ -23,6 +23,8 @@
     if (window.innerWidth > 900) setMenu(false);
   });
 
+
+
   /* ---------- Savings calculator ---------- */
   var RATE = 12.5;          // rupees per unit
   var UNITS_PER_KW = 120;   // units generated per kW per month
@@ -77,8 +79,10 @@
 
   calculate();
 
+
+
   /* ---------- Quick contact form ---------- */
-  var WA_NUMBER = '919422122008'; // replace with your WhatsApp number, country code first, digits only
+  var WA_NUMBER = '917903535314'; // replace with your WhatsApp number, country code first, digits only
   var form = document.getElementById('quickForm');
 
   function flag(fieldId, errId, bad) {
@@ -90,7 +94,8 @@
     e.preventDefault();
     var name = document.getElementById('qName').value.trim();
     var phone = document.getElementById('qPhone').value.replace(/[\s-]/g, '').replace(/^(\+91|0)/, '');
-    var type = document.getElementById('qType').value;
+    var typeEl = form.querySelector('input[name="type"]:checked');
+    var type = typeEl ? typeEl.value : 'Home';
     var bill = document.getElementById('qBill').value.trim();
     var msg = document.getElementById('qMsg').value.trim();
 
@@ -115,6 +120,7 @@
     document.getElementById('qOk').hidden = false;
     document.getElementById('qOk').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   });
+
 
   /* ---------- FAQ accordion ---------- */
   var faqList = document.getElementById('faq-list');
